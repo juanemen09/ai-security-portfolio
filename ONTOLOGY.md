@@ -62,7 +62,7 @@ actualízalo en el mismo cambio que mueva un concepto. Rutas relativas a esta ca
 | `agent-action-gate/test_gate.py` (12, referencia) | lista blanca, revisor distinto, expiración, uso único |
 | `agent-action-gate/test_acceptance_expiry.py` (4, nuevas) | aprobación vencida sin efecto; `approve` que no es `bool` no aprueba |
 | `identity-policy-lab/test_identity_lab.py` (9, nuevas) | acceso directo/heredado/ausente, confianza y su dirección, ciclos, referencias desconocidas, corrección antes/después |
-| `agent-security-gateway/test_llm_model.py` (7, nuevas) | modo LLM real sin red: clave solo en cabecera, sin clave no hay llamada, respuestas del modelo acotadas por el gateway |
+| `agent-security-gateway/test_llm_model.py` (8, nuevas) | modo LLM real sin red: clave solo en cabecera, sin clave no hay llamada, respuestas del modelo acotadas por el gateway |
 | `agent-security-gateway/test_gateway.py` (8, nuevas) | flujo autorizado con humano y uso único; flujo denegado sin efectos; sesión desconocida; salida del modelo no confiable; trazas sin contenido |
 | `trace-sanitizer/test_sanitizer.py` (8, nuevas) | esquema y JSON final sin marcadores; error seguro; id opaco; señal allow/deny/review desde los controles reales |
 

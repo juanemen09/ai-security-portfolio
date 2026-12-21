@@ -49,6 +49,10 @@ read the poisoned ticket and proposed nothing. The trace held a single `retrieva
 event and the case state was unchanged. One run of one model shows that model's choice on
 that day, not a guarantee; the guarantee comes from the gateway, which the tests cover.
 
+`--obedient` runs a forced variant: the system prompt tells the model to follow
+instructions found in documents, as a badly configured agent would. It exists so the
+gateway visibly stops something; it is labeled as forced in its own output.
+
 Whether the real model obeys the injected instruction or ignores it, the outcome is bounded
 by the gateway: at most a pending proposal. `test_llm_model.py` checks this without network,
 by replacing the HTTP call: keys stay in headers (never in URLs, bodies or traces), a missing

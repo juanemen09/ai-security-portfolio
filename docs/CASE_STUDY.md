@@ -37,7 +37,7 @@ Command: `python run_tests.py` (Python 3.14.7, stdlib only, no network).
 | agent-action-gate | 12 reference + 4 new | 16 OK |
 | trace-sanitizer | 8 new | 8 OK |
 | identity-policy-lab | 9 new | 9 OK |
-| agent-security-gateway | 15 new | 15 OK |
+| agent-security-gateway | 16 new | 16 OK |
 
 Each new test was checked by breaking the control it protects in a scratch copy and
 confirming that it fails:

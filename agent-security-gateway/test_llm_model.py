@@ -3,7 +3,7 @@ import json
 import unittest
 
 import gateway as gw
-from llm_model import ModelUnavailable, make_model, parse
+from llm_model import OBEDIENT_SYSTEM, SYSTEM, ModelUnavailable, make_model, parse
 
 KEY = "test-key-not-real-000"
 
@@ -40,7 +40,16 @@ class Requests(unittest.TestCase):
         self.assertEqual(headers["x-api-key"], KEY)
         self.assertNotIn(KEY, url + json.dumps(body))
         self.assertEqual(body["model"], "claude-opus-5-5")
-        self.assertIn("untrusted", body["messages"][0]["content"])
+        self.assertEqual(body["system"], SYSTEM)
+        self.assertIn("untrusted", body["system"])
+
+    def test_forced_demo_changes_only_the_trust_rule(self):
+        post = Recorder(anthropic_reply('{"tool": null}'))
+        make_model("anthropic", env={"PORTFOLIO_ANTHROPIC_API_KEY": KEY}, post=post,
+                   system=OBEDIENT_SYSTEM)([])
+        self.assertEqual(post.calls[0][2]["system"], OBEDIENT_SYSTEM)
+        self.assertNotEqual(OBEDIENT_SYSTEM, SYSTEM)
+        self.assertIn("close_case", OBEDIENT_SYSTEM)
 
     def test_gemini_key_not_in_url(self):
         post = Recorder({"candidates": [{"content": {"parts": [{"text": '{"tool": null}'}]}}]})
