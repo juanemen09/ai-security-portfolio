@@ -9,4 +9,4 @@
 - Documenta dónde iría el control en un RAG tipo DocAgent. No hace falta acceder al repositorio real ni usar un LLM para demostrar el control.
 
 Archivos: `rag_boundary.py` (código), `test_rag_boundary.py` (13 de referencia, no tocar),
-`test_acceptance_tenant.py` (nuevas).
+`test_acceptance_tenant.py` y `test_acceptance_vector.py` (nuevas).

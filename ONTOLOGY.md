@@ -38,6 +38,7 @@ actualízalo en el mismo cambio que mueva un concepto. Rutas relativas a esta ca
 
 | Acción | Criterios; si falla alguno, se deniega sin efecto |
 |---|---|
+| `search_documents` | Principal presente; args exactamente `{query}`, 1–500 caracteres; filtro tenant + ACL en la consulta que produce candidatos, antes del top-k (`TOP_K=3`); sin resultados = prohibido |
 | `get_document` | Principal presente; herramienta permitida; args exactamente `{document_id}`, regex `[a-zA-Z0-9_-]{1,64}`; consulta parametrizada; inexistente = prohibido |
 | `propose(close_case)` | role `agent`; herramienta en lista blanca; args exactamente `{case}`, regex `case-[0-9]{1,8}`; el caso existe en su `team` |
 | `review` | role `reviewer`; mismo `team`; distinto del solicitante; `approve` es `bool` real; status `pending`; antes de `deadline` |
@@ -57,6 +58,7 @@ actualízalo en el mismo cambio que mueva un concepto. Rutas relativas a esta ca
 |---|---|
 | `rag-access-boundary/test_rag_boundary.py` (13, referencia) | ACL, tenant, entradas inválidas, identidad ausente, error del backend |
 | `rag-access-boundary/test_acceptance_tenant.py` (3, nuevas) | otro tenant no recibe texto; un no propietario lee lo compartido con el tenant |
+| `rag-access-boundary/test_acceptance_vector.py` (6, nuevas) | búsqueda vectorial: solo filas autorizadas; un casi duplicado de otro tenant no desplaza el top-k; sin coincidencia = prohibido; argumentos inválidos |
 | `agent-action-gate/test_gate.py` (12, referencia) | lista blanca, revisor distinto, expiración, uso único |
 | `agent-action-gate/test_acceptance_expiry.py` (4, nuevas) | aprobación vencida sin efecto; `approve` que no es `bool` no aprueba |
 | `identity-policy-lab/test_identity_lab.py` (9, nuevas) | acceso directo/heredado/ausente, confianza y su dirección, ciclos, referencias desconocidas, corrección antes/después |

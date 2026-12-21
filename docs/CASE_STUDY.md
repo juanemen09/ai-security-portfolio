@@ -33,7 +33,7 @@ Command: `python run_tests.py` (Python 3.14.7, stdlib only, no network).
 
 | Module | Tests | Result |
 |---|---|---|
-| rag-access-boundary | 13 reference + 3 new | 16 OK |
+| rag-access-boundary | 13 reference + 9 new | 22 OK |
 | agent-action-gate | 12 reference + 4 new | 16 OK |
 | trace-sanitizer | 8 new | 8 OK |
 | identity-policy-lab | 9 new | 9 OK |
@@ -44,6 +44,8 @@ confirming that it fails:
 
 - Removing the tenant filter, the visibility rule, the `bool` check on approvals or the
   expiry check makes at least one test fail.
+- In vector search, removing the tenant filter or the ACL from the candidate query, filtering
+  after a global top-k, or skipping query validation makes a test fail.
 - Removing the sanitizer's value allowlist, its error handling or its id hashing makes at
   least one test fail.
 - In the identity lab, removing the trust check, making trust two-way, accepting unknown
@@ -56,9 +58,9 @@ Two of these gaps (visibility rule and `bool` check) were found this way. The 25
 reference tests did not cover them, and `review(..., "no")` was approving.
 
 ## Hypotheses (not measured)
-- The same boundaries would hold in a real RAG pipeline if retrieval filtering happens
-  before top-k ranking (see `rag-access-boundary/README.md`). Not tested against any real
-  vector store.
+- The same boundaries would hold with a real vector store (pgvector, a managed index) if its
+  metadata filter runs before top-k. Measured here only with a stand-in embedding over
+  SQLite, where an other-tenant near-duplicate does not displace an authorized result.
 - Sanitized traces carry enough signal for an on-call engineer. Not tested with real
   incidents.
 
@@ -66,7 +68,7 @@ reference tests did not cover them, and `review(..., "no")` was approving.
 - Real authentication: the principal is simulated here.
 - Persistence and concurrency for the gate. It is in-memory and single-threaded, so two
   executes could race in a real deployment.
-- A real retrieval backend (vector search) with the ACL pushed into the index query.
+- A production vector index and embedding model, with the ACL pushed into its filter.
 - A log sink with access control and retention. The audit lists here are in memory.
 - An independent security review. The Agent Security Gateway chains the controls, but
   only against fixed synthetic cases and a stand-in model.

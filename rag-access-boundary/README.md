@@ -28,7 +28,7 @@ The demo shows four requests as Alice: her own document and her tenant handbook 
 Add a new synthetic tenant and one shared document. Extend the tests to show a member can read it but a user in the original tenant cannot. Explain why that test belongs at the retrieval boundary rather than in the model prompt.
 
 ## What this does not prove
-This is a single-process authorization reference implementation. It does not authenticate users, call an LLM, rank vectors, use real MCP, or test deployed infrastructure. No performance, penetration-test, or production security claims are made. For DocAgent integration, derive the principal from verified session state on the server and enforce the same tenant/user constraints in the real retrieval backend. Add end-to-end tests at both retrieval and context assembly. Replace the example in-memory audit list with a bounded, access-controlled logging sink before deploying.
+This is a single-process authorization reference implementation. It does not authenticate users, call an LLM, use a learned embedding model, use real MCP, or test deployed infrastructure. No performance, penetration-test, or production security claims are made. For DocAgent integration, derive the principal from verified session state on the server and enforce the same tenant/user constraints in the real retrieval backend. Add end-to-end tests at both retrieval and context assembly. Replace the example in-memory audit list with a bounded, access-controlled logging sink before deploying.
 
 ## Where this goes in a DocAgent-style RAG
 This section describes a generic document-agent pipeline. It was written without access to
@@ -47,7 +47,12 @@ existing code.
 - **Filter before top-k, not after.** If ranking runs over all tenants and filtering happens
   afterwards, another tenant's near-duplicate can push an authorized chunk out of the top-k.
   The user then gets a worse answer, and the result count leaks that hidden documents exist.
-  `rag_boundary.py` does the equivalent: the ACL is in the same `WHERE` clause as the lookup.
+  This is implemented and measured: `search_documents` ranks by cosine similarity over
+  embeddings stored in SQLite, and the tenant + ACL filter is in the query that produces the
+  candidates. `test_acceptance_vector.py` adds three exact matches in another tenant. With
+  the filter before top-k, the weaker authorized document is returned. Filtering a global
+  top-k afterwards returns nothing (the test computes both). The embedding is a hashed bag of
+  words (no synonyms): it stands in for a real model, and the boundary does not depend on it.
 - **Chunks inherit the document ACL.** Store `tenant`, `owner_id` and `visibility` on each
   chunk, or join to the document row; a chunk without them is denied.
 - **Same answer for missing and forbidden.** Step 3 must not say "exists but denied".
