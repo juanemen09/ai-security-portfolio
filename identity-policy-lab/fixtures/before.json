@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "note": "Fictitious identities and domains. Simplified model inspired by Active Directory, not an emulator.",
+  "domains": ["north", "south"],
+  "trusts": [
+    {"trusting": "north", "trusted": "south"}
+  ],
+  "users": ["north/ana", "north/carla", "north/dev-07", "south/bob"],
+  "groups": {
+    "north/g-finance-readers": ["north/ana", "north/g-finance-admins"],
+    "north/g-finance-admins": ["north/carla", "north/g-helpdesk"],
+    "north/g-helpdesk": ["north/dev-07"],
+    "south/g-auditors": ["south/bob"]
+  },
+  "resources": ["north/share-finance", "north/share-public", "south/share-audit"],
+  "grants": [
+    {"principal": "north/g-finance-readers", "resource": "north/share-finance", "permission": "read"},
+    {"principal": "north/g-finance-admins", "resource": "north/share-finance", "permission": "admin"},
+    {"principal": "north/dev-07", "resource": "north/share-public", "permission": "read"},
+    {"principal": "south/g-auditors", "resource": "north/share-finance", "permission": "read"},
+    {"principal": "north/carla", "resource": "south/share-audit", "permission": "read"}
+  ],
+  "expected": [
+    {"user": "north/ana", "resource": "north/share-finance", "permission": "read"},
+    {"user": "north/carla", "resource": "north/share-finance", "permission": "read"},
+    {"user": "north/carla", "resource": "north/share-finance", "permission": "admin"},
+    {"user": "north/dev-07", "resource": "north/share-public", "permission": "read"},
+    {"user": "south/bob", "resource": "north/share-finance", "permission": "read"}
+  ]
+}
