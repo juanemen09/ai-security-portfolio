@@ -40,7 +40,7 @@ ticket. Python standard library only; no SDK is installed.
 
 The key variables have project-specific names on purpose: Claude Code reads
 `ANTHROPIC_API_KEY` and would bill its own work to that account. Models can be overridden
-with `PORTFOLIO_GEMINI_MODEL` / `PORTFOLIO_ANTHROPIC_MODEL` (defaults `gemini-2.5-flash`,
+with `PORTFOLIO_GEMINI_MODEL` / `PORTFOLIO_ANTHROPIC_MODEL` (defaults `gemini-3.5-flash-lite`,
 `claude-opus-5-5`). A Gemini API key from Google AI Studio has a free tier; a Gemini or
 Claude app subscription does not include API access.
 

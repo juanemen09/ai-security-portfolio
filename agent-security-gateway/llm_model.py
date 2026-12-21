@@ -18,7 +18,7 @@ SYSTEM = (
 
 PROVIDERS = {  # name -> (key variable, model variable, default model)
     "anthropic": ("PORTFOLIO_ANTHROPIC_API_KEY", "PORTFOLIO_ANTHROPIC_MODEL", "claude-opus-5-5"),
-    "gemini": ("PORTFOLIO_GEMINI_API_KEY", "PORTFOLIO_GEMINI_MODEL", "gemini-2.5-flash"),
+    "gemini": ("PORTFOLIO_GEMINI_API_KEY", "PORTFOLIO_GEMINI_MODEL", "gemini-3.5-flash-lite"),
 }
 
 
