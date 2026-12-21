@@ -5,7 +5,7 @@
 deja terminar mientras quede alguna `- [ ]` o falle `python run_tests.py`.
 Cada tarea dice su criterio de hecho; la especificación completa está en `docs/BACKLOG.md`.
 
-- [ ] T1 Trace Sanitizer: módulo `trace-sanitizer/` con lista blanca de campos, código seguro ante errores y pruebas de esquema y JSON final sin marcadores de secretos. Registrar en `run_tests.py` y `ONTOLOGY.md`. (BACKLOG § Trace Sanitizer)
+- [x] T1 Trace Sanitizer: módulo `trace-sanitizer/` con lista blanca de campos, código seguro ante errores y pruebas de esquema y JSON final sin marcadores de secretos. Registrar en `run_tests.py` y `ONTOLOGY.md`. (BACKLOG § Trace Sanitizer)
 - [ ] T2 Sección "Where this goes in a DocAgent-style RAG" en `rag-access-boundary/README.md`, sin acceder a ningún repo real.
 - [ ] T3 Caso de portafolio en `docs/CASE_STUDY.md` (inglés): problema, límite de confianza, diseño, prueba, qué falta para producción; mediciones separadas de hipótesis. (BACKLOG § Caso de portafolio)
 - [ ] T4 Identity Policy Lab: `identity-policy-lab/` con los 8 casos de aceptación. (BACKLOG § Identity Policy Lab)

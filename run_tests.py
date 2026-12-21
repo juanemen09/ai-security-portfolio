@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-MODULES = ["rag-access-boundary", "agent-action-gate"]  # add new modules here
+MODULES = ["rag-access-boundary", "agent-action-gate", "trace-sanitizer"]  # add new modules here
 
 
 def run(module):

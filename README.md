@@ -7,14 +7,15 @@ only, Python standard library only, no network and no model calls.
 |---|---|---|
 | [rag-access-boundary](rag-access-boundary/) | Only authorized documents can reach model context (tenant isolation + document ACL) | Working, tested |
 | [agent-action-gate](agent-action-gate/) | An agent's proposal is not permission: a different, authorized human approves the exact stored action, once, before it expires | Working, tested |
-| Trace Sanitizer, Identity Policy Lab, Agent Security Gateway | See [TASKS.md](TASKS.md) | Not built yet |
+| [trace-sanitizer](trace-sanitizer/) | Observability records keep allow/deny/review signal but never content, identities or error text | Working, tested |
+| Identity Policy Lab, Agent Security Gateway | See [TASKS.md](TASKS.md) | Not built yet |
 
 ## Run
 
     python run_tests.py
 
-Current result: 16 tests per module, all passing (13 + 12 reference tests, plus acceptance
-tests that were each checked to fail when the control they protect is removed).
+Current result: 16 + 16 + 8 tests, all passing (13 + 12 reference tests, plus new tests
+that were each checked to fail when the control they protect is removed).
 
 These are single-process reference implementations, not production controls. Each module
 README states what it does not prove.
