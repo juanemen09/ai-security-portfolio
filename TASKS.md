@@ -12,7 +12,7 @@ Cada tarea dice su criterio de hecho; la especificación completa está en `docs
 - [x] T5 Agent Security Gateway: runner local que integra T1 con los módulos 1 y 2; un flujo autorizado y uno denegado sin efectos. (BACKLOG § Prioridad 1)
 - [x] T6 CI: `.github/workflows/tests.yml` que corre `run_tests.py` en Python 3.11 y 3.13; `run_tests.py` con tiempo límite por módulo para que un cuelgue cuente como fallo.
 - [x] T7 Búsqueda vectorial: `search_documents` en el RAG con embeddings en Python puro guardados en SQLite y el filtro tenant + ACL antes del top-k; prueba de que un casi duplicado de otro tenant no desplaza un resultado autorizado (y de que sí lo haría con el filtro después).
-- [ ] T8 Modo LLM real opcional: proveedor Anthropic o Gemini por `urllib`, clave solo desde variable de entorno con nombre propio del proyecto; pruebas sin red; `demo_live.py` que muestra que el modelo real solo llega a proponer.
+- [x] T8 Modo LLM real opcional: proveedor Anthropic o Gemini por `urllib`, clave solo desde variable de entorno con nombre propio del proyecto; pruebas sin red; `demo_live.py` que muestra que el modelo real solo llega a proponer.
 
 ## Hechas
 

@@ -37,7 +37,7 @@ Command: `python run_tests.py` (Python 3.14.7, stdlib only, no network).
 | agent-action-gate | 12 reference + 4 new | 16 OK |
 | trace-sanitizer | 8 new | 8 OK |
 | identity-policy-lab | 9 new | 9 OK |
-| agent-security-gateway | 8 new | 8 OK |
+| agent-security-gateway | 15 new | 15 OK |
 
 Each new test was checked by breaking the control it protects in a scratch copy and
 confirming that it fails:
@@ -51,6 +51,8 @@ confirming that it fails:
 - In the identity lab, removing the trust check, making trust two-way, accepting unknown
   members or invalid permissions makes a test fail. Removing the cycle guard makes the
   cycle test hang, which the runner's per-module timeout reports as a failure.
+- In the real-model mode, falling back to `ANTHROPIC_API_KEY` or putting the Gemini key
+  in the URL makes a test fail.
 - In the gateway, calling the model without authorized context, accepting extra proposal
   keys, skipping the session check or logging raw denial messages makes a test fail.
 
@@ -71,4 +73,5 @@ reference tests did not cover them, and `review(..., "no")` was approving.
 - A production vector index and embedding model, with the ACL pushed into its filter.
 - A log sink with access control and retention. The audit lists here are in memory.
 - An independent security review. The Agent Security Gateway chains the controls, but
-  only against fixed synthetic cases and a stand-in model.
+  only against fixed synthetic cases. A real-model mode exists (Gemini or Claude, opt-in
+  with a key), but its tests replace the HTTP call; no live run is part of the evidence.

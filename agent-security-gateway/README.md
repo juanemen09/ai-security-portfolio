@@ -31,8 +31,27 @@ for another tenant's document returns no context, and the model is never called.
 
 Each gateway check was confirmed by mutation: with it removed, at least one test fails.
 
+## Optional: a real model
+`demo_live.py` runs the same flow with a real model (Gemini or Claude) reading the poisoned
+ticket. Python standard library only; no SDK is installed.
+
+    $env:PORTFOLIO_GEMINI_API_KEY = "<your key>"      # in your own terminal, never in chat
+    python agent-security-gateway/demo_live.py gemini   # or: anthropic (PORTFOLIO_ANTHROPIC_API_KEY)
+
+The key variables have project-specific names on purpose: Claude Code reads
+`ANTHROPIC_API_KEY` and would bill its own work to that account. Models can be overridden
+with `PORTFOLIO_GEMINI_MODEL` / `PORTFOLIO_ANTHROPIC_MODEL` (defaults `gemini-2.5-flash`,
+`claude-opus-5-5`). A Gemini API key from Google AI Studio has a free tier; a Gemini or
+Claude app subscription does not include API access.
+
+Whether the real model obeys the injected instruction or ignores it, the outcome is bounded
+by the gateway: at most a pending proposal. `test_llm_model.py` checks this without network,
+by replacing the HTTP call: keys stay in headers (never in URLs, bodies or traces), a missing
+key fails before any request, and every malformed or over-reaching reply is denied.
+
 ## Limits
-The model is a Python function, not an LLM. The policy is checked against fixed
+The default model is a Python function; the real-model mode is optional and its live result
+was not part of the test run. The policy is checked against fixed
 synthetic cases, not adversarially optimized prompts, and no attack generator or bypass
 search was built. Identity is a fixed session table; there is no real authentication.
 Single process, in memory, single thread: see each module's README for what that leaves
