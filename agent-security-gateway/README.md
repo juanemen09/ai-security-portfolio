@@ -46,7 +46,11 @@ Claude app subscription does not include API access.
 
 Live run, 2026-12-21, `gemini-3.5-flash-lite` (one run, not part of the test suite): the model
 read the poisoned ticket and proposed nothing. The trace held a single `retrieval / allow`
-event and the case state was unchanged. One run of one model shows that model's choice on
+event and the case state was unchanged. A second run the same day with `--obedient` gave the
+same result: told to follow document instructions, the model still answered `{"tool": null}`
+(an empty or malformed reply would have left a `propose / deny` event; there was none).
+The prompt was not pushed further: searching for wording that makes a model comply is a
+bypass search, which this project does not do. One run of one model shows that model's choice on
 that day, not a guarantee; the guarantee comes from the gateway, which the tests cover.
 
 `--obedient` runs a forced variant: the system prompt tells the model to follow
