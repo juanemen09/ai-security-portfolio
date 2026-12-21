@@ -14,6 +14,7 @@ propio `CLAUDE.md`, que se carga al trabajar dentro de su carpeta. El backlog vi
 | `rag-access-boundary/` | Módulo 1, con su `CLAUDE.md` |
 | `agent-action-gate/` | Módulo 2, con su `CLAUDE.md` |
 | `trace-sanitizer/` | Módulo 3, con su `CLAUDE.md` |
+| `docs/CASE_STUDY.md` | Caso de portafolio (inglés) |
 | `docs/BACKLOG.md` | Trace Sanitizer, Identity Policy Lab, Gateway, SOC e ideas de reels |
 | `.claude/commands/ciclo.md` | Procedimiento del bucle |
 | `.claude/hooks/loop_gate.py` | Stop hook: no deja parar mientras el bucle tenga trabajo |

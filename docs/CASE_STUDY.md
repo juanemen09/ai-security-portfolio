@@ -1,0 +1,65 @@
+# Case study: trust boundaries around an LLM agent
+
+## Problem
+An LLM agent that can read company documents and take actions has two failure modes that
+prompting cannot fix. It can be steered into retrieving documents its user may not see,
+and it can be steered into changing state nobody approved. Both happen because the model
+is treated as the authority on who may do what. It is not one: its input includes
+untrusted text, and its output is a suggestion.
+
+## Trust boundary
+The model is outside the boundary. Everything it produces (queries, tool names,
+arguments, "approvals") is untrusted input. Inside the boundary is server code that knows
+the user's verified identity, the data's owners, and the allowed actions.
+
+    user session ──(verified identity)──┐
+    model ──(untrusted proposal)──> [ BOUNDARY: authorize, then act ] ──> data / state
+                                               │
+                                               └──> sanitized trace (no content)
+
+## Design
+Three small modules, each one control, each testable alone.
+
+| Control | Rule it enforces | Where |
+|---|---|---|
+| RAG Access Boundary | Only documents the server-derived principal may read reach the model. Tenant + ACL in the same parameterized query; missing and forbidden look identical. | `rag-access-boundary/` |
+| Agent Action Gate | A proposal is not permission. A different, authorized reviewer of the same team approves the exact stored action, once, within 60 s. | `agent-action-gate/` |
+| Trace Sanitizer | Logs keep the decision signal (allow, deny, review) and nothing else: five allowlisted fields, opaque correlation ids, safe error on bad input. | `trace-sanitizer/` |
+
+All three deny by default: an unknown tool, field, value or state produces no effect.
+
+## Evidence (measured)
+Command: `python run_tests.py` (Python 3.14.7, stdlib only, no network).
+
+| Module | Tests | Result |
+|---|---|---|
+| rag-access-boundary | 13 reference + 3 new | 16 OK |
+| agent-action-gate | 12 reference + 4 new | 16 OK |
+| trace-sanitizer | 8 new | 8 OK |
+
+Each new test was checked by breaking the control it protects in a scratch copy and
+confirming that it fails:
+
+- Removing the tenant filter, the visibility rule, the `bool` check on approvals or the
+  expiry check makes at least one test fail.
+- Removing the sanitizer's value allowlist, its error handling or its id hashing makes at
+  least one test fail.
+
+Two of these gaps (visibility rule and `bool` check) were found this way. The 25
+reference tests did not cover them, and `review(..., "no")` was approving.
+
+## Hypotheses (not measured)
+- The same boundaries would hold in a real RAG pipeline if retrieval filtering happens
+  before top-k ranking (see `rag-access-boundary/README.md`). Not tested against any real
+  vector store.
+- Sanitized traces carry enough signal for an on-call engineer. Not tested with real
+  incidents.
+
+## What is missing for production
+- Real authentication: the principal is simulated here.
+- Persistence and concurrency for the gate. It is in-memory and single-threaded, so two
+  executes could race in a real deployment.
+- A real retrieval backend (vector search) with the ACL pushed into the index query.
+- A log sink with access control and retention. The audit lists here are in memory.
+- An integration runner that chains the three controls (the planned Agent Security
+  Gateway), and an independent security review.
