@@ -18,6 +18,8 @@ actualízalo en el mismo cambio que mueva un concepto. Rutas relativas a esta ca
 | DirUser / DirGroup | Identidad y grupo anidable del laboratorio, en un dominio | nombre `dominio/nombre`; miembros del grupo | `identity-policy-lab/fixtures/*.json` |
 | Grant | Permiso `read` o `admin` de un principal sobre un recurso | `principal`, `resource`, `permission` | `grants` del fixture |
 | Trust | Confianza direccional entre dominios | `trusting` (tiene los recursos), `trusted` (tiene las cuentas) | `trusts` del fixture |
+| Session | Asociación del lado servidor sesión → (Principal, Identity) | `session_id` | `Gateway.sessions` |
+| Proposal | Salida del modelo, no confiable | exactamente `tool`, `args` | `agent-security-gateway/gateway.py` |
 | TraceRecord | Registro de observabilidad saneado | exactamente `event_type`, `correlation_id` (hash con sal por proceso), `stage`, `outcome`, `decision_code` | `trace-sanitizer/sanitizer.py` |
 
 ## Vínculos
@@ -28,6 +30,8 @@ actualízalo en el mismo cambio que mueva un concepto. Rutas relativas a esta ca
 - ActionRequest → Case: exactamente un caso del mismo `team`, fijado al proponer.
 - DirUser → DirGroup → DirGroup: pertenencia transitiva; ciclos tolerados.
 - Grant → DirUser efectivo: si lo alcanza por grupos y el dominio del recurso confía en el del usuario (o es el mismo).
+- Session → Principal + Identity: la única fuente de identidad del gateway.
+- Proposal → ActionRequest: solo vía `Gate.propose` con la Identity de la sesión.
 - AuditEvent → TraceRecord: uno a uno vía `from_rag_audit` / `from_gate_audit`; solo pasan valores de lista blanca.
 
 ## Acciones (con criterios de envío)
@@ -38,6 +42,7 @@ actualízalo en el mismo cambio que mueva un concepto. Rutas relativas a esta ca
 | `propose(close_case)` | role `agent`; herramienta en lista blanca; args exactamente `{case}`, regex `case-[0-9]{1,8}`; el caso existe en su `team` |
 | `review` | role `reviewer`; mismo `team`; distinto del solicitante; `approve` es `bool` real; status `pending`; antes de `deadline` |
 | `audit` (identity lab) | solo lectura; referencias desconocidas a `errors` sin conceder; informe determinista con ruta de procedencia y desviaciones `excess`/`missing` |
+| `Gateway.ask` | sesión conocida; contexto autorizado no vacío antes de llamar al modelo; propuesta con claves exactas; solo crea una propuesta pendiente |
 | `sanitize` | nunca lanza; campo desconocido se descarta; valor fuera de lista → `unknown`/`unlisted_code`; entrada inválida o excepción → `sanitizer_error` |
 | `execute` | mismo actor que propuso; status `approved`; antes de `deadline`; caso todavía `open`; usa solo lo guardado y pasa a `executed`, un solo uso |
 
@@ -55,9 +60,10 @@ actualízalo en el mismo cambio que mueva un concepto. Rutas relativas a esta ca
 | `agent-action-gate/test_gate.py` (12, referencia) | lista blanca, revisor distinto, expiración, uso único |
 | `agent-action-gate/test_acceptance_expiry.py` (4, nuevas) | aprobación vencida sin efecto; `approve` que no es `bool` no aprueba |
 | `identity-policy-lab/test_identity_lab.py` (9, nuevas) | acceso directo/heredado/ausente, confianza y su dirección, ciclos, referencias desconocidas, corrección antes/después |
+| `agent-security-gateway/test_gateway.py` (8, nuevas) | flujo autorizado con humano y uso único; flujo denegado sin efectos; sesión desconocida; salida del modelo no confiable; trazas sin contenido |
 | `trace-sanitizer/test_sanitizer.py` (8, nuevas) | esquema y JSON final sin marcadores; error seguro; id opaco; señal allow/deny/review desde los controles reales |
 
 ## Pendiente
 
-Agent Security Gateway todavía no existe. Su
-orden está en `TASKS.md` y su especificación en `docs/BACKLOG.md`.
+Nada en la cola. El siguiente candidato del backlog es SOC Triage (Prioridad 2 en
+`docs/BACKLOG.md`); no está en `TASKS.md` hasta que se decida.

@@ -15,6 +15,7 @@ propio `CLAUDE.md`, que se carga al trabajar dentro de su carpeta. El backlog vi
 | `agent-action-gate/` | Módulo 2, con su `CLAUDE.md` |
 | `trace-sanitizer/` | Módulo 3, con su `CLAUDE.md` |
 | `identity-policy-lab/` | Módulo 4, con su `CLAUDE.md` |
+| `agent-security-gateway/` | Módulo 5: integra 1–3, con su `CLAUDE.md` |
 | `docs/CASE_STUDY.md` | Caso de portafolio (inglés) |
 | `docs/BACKLOG.md` | Trace Sanitizer, Identity Policy Lab, Gateway, SOC e ideas de reels |
 | `.claude/commands/ciclo.md` | Procedimiento del bucle |

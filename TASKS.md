@@ -9,7 +9,7 @@ Cada tarea dice su criterio de hecho; la especificación completa está en `docs
 - [x] T2 Sección "Where this goes in a DocAgent-style RAG" en `rag-access-boundary/README.md`, sin acceder a ningún repo real.
 - [x] T3 Caso de portafolio en `docs/CASE_STUDY.md` (inglés): problema, límite de confianza, diseño, prueba, qué falta para producción; mediciones separadas de hipótesis. (BACKLOG § Caso de portafolio)
 - [x] T4 Identity Policy Lab: `identity-policy-lab/` con los 8 casos de aceptación. (BACKLOG § Identity Policy Lab)
-- [ ] T5 Agent Security Gateway: runner local que integra T1 con los módulos 1 y 2; un flujo autorizado y uno denegado sin efectos. (BACKLOG § Prioridad 1)
+- [x] T5 Agent Security Gateway: runner local que integra T1 con los módulos 1 y 2; un flujo autorizado y uno denegado sin efectos. (BACKLOG § Prioridad 1)
 
 ## Hechas
 

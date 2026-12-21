@@ -36,6 +36,8 @@ Command: `python run_tests.py` (Python 3.14.7, stdlib only, no network).
 | rag-access-boundary | 13 reference + 3 new | 16 OK |
 | agent-action-gate | 12 reference + 4 new | 16 OK |
 | trace-sanitizer | 8 new | 8 OK |
+| identity-policy-lab | 9 new | 9 OK |
+| agent-security-gateway | 8 new | 8 OK |
 
 Each new test was checked by breaking the control it protects in a scratch copy and
 confirming that it fails:
@@ -44,6 +46,11 @@ confirming that it fails:
   expiry check makes at least one test fail.
 - Removing the sanitizer's value allowlist, its error handling or its id hashing makes at
   least one test fail.
+- In the identity lab, removing the trust check, making trust two-way, accepting unknown
+  members or invalid permissions makes a test fail. Removing the cycle guard makes the
+  cycle test hang instead of fail.
+- In the gateway, calling the model without authorized context, accepting extra proposal
+  keys, skipping the session check or logging raw denial messages makes a test fail.
 
 Two of these gaps (visibility rule and `bool` check) were found this way. The 25
 reference tests did not cover them, and `review(..., "no")` was approving.
@@ -61,5 +68,5 @@ reference tests did not cover them, and `review(..., "no")` was approving.
   executes could race in a real deployment.
 - A real retrieval backend (vector search) with the ACL pushed into the index query.
 - A log sink with access control and retention. The audit lists here are in memory.
-- An integration runner that chains the three controls (the planned Agent Security
-  Gateway), and an independent security review.
+- An independent security review. The Agent Security Gateway chains the controls, but
+  only against fixed synthetic cases and a stand-in model.

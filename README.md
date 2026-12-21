@@ -9,13 +9,13 @@ only, Python standard library only, no network and no model calls.
 | [agent-action-gate](agent-action-gate/) | An agent's proposal is not permission: a different, authorized human approves the exact stored action, once, before it expires | Working, tested |
 | [trace-sanitizer](trace-sanitizer/) | Observability records keep allow/deny/review signal but never content, identities or error text | Working, tested |
 | [identity-policy-lab](identity-policy-lab/) | Who can actually do what, and why: nested groups, directional trust, excess access found and fixed | Working, tested |
-| Agent Security Gateway | See [TASKS.md](TASKS.md) | Not built yet |
+| [agent-security-gateway](agent-security-gateway/) | Chains modules 1–3: an injected instruction in a document becomes only a proposal that a human must approve | Working, tested |
 
 ## Run
 
     python run_tests.py
 
-Current result: 16 + 16 + 8 + 9 tests, all passing (13 + 12 reference tests, plus new tests
+Current result: 16 + 16 + 8 + 9 + 8 tests, all passing (13 + 12 reference tests, plus new tests
 that were each checked to fail when the control they protect is removed).
 
 These are single-process reference implementations, not production controls. Each module
