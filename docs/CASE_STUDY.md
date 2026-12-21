@@ -48,7 +48,7 @@ confirming that it fails:
   least one test fail.
 - In the identity lab, removing the trust check, making trust two-way, accepting unknown
   members or invalid permissions makes a test fail. Removing the cycle guard makes the
-  cycle test hang instead of fail.
+  cycle test hang, which the runner's per-module timeout reports as a failure.
 - In the gateway, calling the model without authorized context, accepting extra proposal
   keys, skipping the session check or logging raw denial messages makes a test fail.
 

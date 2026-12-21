@@ -15,6 +15,8 @@ only, Python standard library only, no network and no model calls.
 
     python run_tests.py
 
+The same command runs in GitHub Actions on Python 3.11 and 3.13 for every push.
+
 Current result: 16 + 16 + 8 + 9 + 8 tests, all passing (13 + 12 reference tests, plus new tests
 that were each checked to fail when the control they protect is removed).
 

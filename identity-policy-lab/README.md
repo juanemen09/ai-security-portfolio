@@ -42,8 +42,8 @@ Nine tests cover: direct access, nested inheritance with provenance, an unexpect
 flagged, no access without trust, the reverse trust direction denied, cycle termination,
 unknown references rejected without access, the before/after fix keeping legitimate
 access, and a deterministic report. Each control was checked by mutation. With the
-visited set removed, the cycle test hangs instead of failing. CI should run with a
-timeout.
+visited set removed, the cycle test hangs instead of failing; `run_tests.py` has a
+per-module timeout, so a hang is reported as a failure (locally and in CI).
 
 ## What this does not cover in real Active Directory
 Kerberos and NTLM authentication, ACEs on individual objects, deny entries and their
