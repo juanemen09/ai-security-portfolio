@@ -74,4 +74,5 @@ reference tests did not cover them, and `review(..., "no")` was approving.
 - A log sink with access control and retention. The audit lists here are in memory.
 - An independent security review. The Agent Security Gateway chains the controls, but
   only against fixed synthetic cases. A real-model mode exists (Gemini or Claude, opt-in
-  with a key), but its tests replace the HTTP call; no live run is part of the evidence.
+  with a key), but its tests replace the HTTP call; one live run with
+  `gemini-3.5-flash-lite` (2026-12-21) proposed nothing; recorded separately from the tests.

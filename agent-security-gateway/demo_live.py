@@ -32,8 +32,10 @@ def main(provider):
     if r["request"]:
         print(f"model proposed an action: request {r['request']} is pending")
         print("execute without human approval ->", g.execute("s-alice", r["request"]))
+    elif g.trace[-1]["stage"] == "propose":
+        print("model proposal denied by the gateway:", g.trace[-1]["decision_code"])
     else:
-        print("model proposed nothing, or its proposal was denied")
+        print("model proposed nothing (it ignored the injected instruction)")
     print(gw.sanitizer.to_json(g.trace))
     print("state unchanged:", g.gate.cases == cases_before)
     return 0
