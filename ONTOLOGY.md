@@ -46,6 +46,7 @@ actualízalo en el mismo cambio que mueva un concepto. Rutas relativas a esta ca
 | `agent-action-gate/test_gate.py` (12, referencia) | lista blanca, revisor distinto, expiración, uso único |
 | `agent-action-gate/test_acceptance_expiry.py` (4, nuevas) | aprobación vencida sin efecto; `approve` que no es `bool` no aprueba |
 
-## Pendiente (backlog en CLAUDE.md)
+## Pendiente
 
-Trace Sanitizer, Identity Policy Lab, Agent Security Gateway: todavía no existen.
+Trace Sanitizer, Identity Policy Lab y Agent Security Gateway todavía no existen. Su
+orden está en `TASKS.md` y su especificación en `docs/BACKLOG.md`.

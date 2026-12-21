@@ -1,1 +1,3 @@
 __pycache__/
+.claude/loop/
+.claude/settings.local.json

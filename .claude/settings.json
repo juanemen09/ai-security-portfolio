@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/loop_gate.py\"",
+            "timeout": 120,
+            "statusMessage": "Revisando la cola del bucle"
+          }
+        ]
+      }
+    ]
+  }
+}
